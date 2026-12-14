@@ -24,11 +24,26 @@ ul{padding-left:1.2em}li{margin:.3em 0}
 .soon{display:inline-block;background:var(--card);border-radius:999px;padding:8px 16px;font-size:15px;color:var(--sub)}
 .phone{border:8px solid var(--bezel);border-radius:52px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.25);background:#000;line-height:0}
 .phone img{width:100%;height:auto}
-.shots{background:linear-gradient(180deg,#2A2D33,#0E0F12);border-radius:18px;overflow:hidden;padding:28px 0 16px;margin-top:64px}
+.shots{position:relative;background:linear-gradient(180deg,#2A2D33,#0E0F12);border-radius:18px;overflow:hidden;padding:28px 0 16px;margin-top:64px}
 .strip{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 28px;scroll-padding:0 28px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .strip::-webkit-scrollbar{display:none}
 .strip img{flex:0 0 auto;width:250px;height:auto;border-radius:14px;scroll-snap-align:center;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.strip img{-webkit-user-drag:none;user-select:none}
+.strip.dragging{scroll-snap-type:none;cursor:grabbing}
 .hint{text-align:center;color:#98989d;font-size:14px;margin:16px 0 0}
+.hint .mouse,.arrow{display:none}
+@media (hover:hover) and (pointer:fine){
+  .strip{cursor:grab;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent;padding-bottom:14px;margin:0 28px;padding-left:0;padding-right:0;scroll-padding:0}
+  .strip::-webkit-scrollbar{display:block;height:6px}
+  .strip::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:3px}
+  .strip::-webkit-scrollbar-track{background:transparent}
+  .hint .touch{display:none}.hint .mouse{display:inline}
+  .arrow{display:flex;align-items:center;justify-content:center;position:absolute;top:calc(50% - 30px);z-index:2;width:44px;height:44px;padding:0 0 4px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#1d1d1f;font-size:32px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;transition:opacity .25s}
+  .shots:hover .arrow,.arrow:focus-visible{opacity:1}
+  .arrow:hover{background:#fff}
+  .shots .arrow:disabled{opacity:0;pointer-events:none}
+  .arrow.prev{left:10px}.arrow.next{right:10px}
+}
 .features{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
 .features .card{margin:0}
 .features h3{font-size:17px;margin:0 0 6px;display:flex;align-items:center;gap:10px}

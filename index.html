@@ -20,6 +20,8 @@
 </section>
 
 <section class="shots" aria-label="Screenshots">
+<button class="arrow prev" type="button" aria-label="Previous screenshot" disabled>&#8249;</button>
+<button class="arrow next" type="button" aria-label="Next screenshot">&#8250;</button>
 <div class="strip">
 <img src="/images/shots/01-home.jpg" width="600" height="1304" loading="lazy" alt="Know what's in every tote and Space. Home, storage unit, the cabin, even a For Sale pile.">
 <img src="/images/shots/02-space.jpg" width="600" height="1304" loading="lazy" alt="And where every tote is. Garage, basement, attic, or wherever it lives.">
@@ -29,7 +31,7 @@
 <img src="/images/shots/06-search.jpg" width="600" height="1304" loading="lazy" alt="Where's the drill? Found it. Search every tote and item, or just ask Siri.">
 <img src="/images/shots/07-unlock.jpg" width="600" height="1304" loading="lazy" alt="Pay once. No subscription. 3 totes free. Shared with family. No account. No tracking.">
 </div>
-<p class="hint">Swipe or scroll sideways to see all seven</p>
+<p class="hint"><span class="touch">Swipe to see all seven</span><span class="mouse">Use the arrows or drag to see all seven</span></p>
 </section>
 
 <section class="features">
@@ -43,4 +45,23 @@
 </section>
 
 <nav><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
-</main></body></html>
+</main>
+<script>
+(function(){
+  var strip=document.querySelector('.strip');if(!strip)return;
+  var prev=document.querySelector('.arrow.prev'),next=document.querySelector('.arrow.next');
+  function step(){var img=strip.querySelector('img');return img?img.getBoundingClientRect().width+20:270}
+  prev.onclick=function(){strip.scrollBy({left:-step(),behavior:'smooth'})};
+  next.onclick=function(){strip.scrollBy({left:step(),behavior:'smooth'})};
+  function update(){var max=strip.scrollWidth-strip.clientWidth-2;prev.disabled=strip.scrollLeft<=2;next.disabled=strip.scrollLeft>=max}
+  strip.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();
+  // Click and drag with a mouse
+  var down=false,startX=0,startLeft=0,moved=false;
+  strip.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;startX=e.clientX;startLeft=strip.scrollLeft;strip.classList.add('dragging');strip.setPointerCapture(e.pointerId)});
+  strip.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-startX;if(Math.abs(dx)>3)moved=true;strip.scrollLeft=startLeft-dx});
+  function end(){if(!down)return;down=false;var left=strip.scrollLeft;strip.classList.remove('dragging');strip.scrollLeft=left;var s=step(),target=Math.round(left/s)*s;strip.scrollTo({left:target,behavior:'smooth'})}
+  strip.addEventListener('pointerup',end);strip.addEventListener('pointercancel',end);
+  strip.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation()}},true);
+})();
+</script>
+</body></html>

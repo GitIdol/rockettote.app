@@ -24,7 +24,12 @@ ul{padding-left:1.2em}li{margin:.3em 0}
 .soon{display:inline-block;background:var(--card);border-radius:999px;padding:8px 16px;font-size:15px;color:var(--sub)}
 .phone{border:8px solid var(--bezel);border-radius:52px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.25);background:#000;line-height:0}
 .phone img{width:100%;height:auto}
-.features{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:64px}
+.shots{background:linear-gradient(180deg,#2A2D33,#0E0F12);border-radius:18px;overflow:hidden;padding:28px 0 16px;margin-top:64px}
+.strip{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 28px;scroll-padding:0 28px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:0 0 auto;width:250px;height:auto;border-radius:14px;scroll-snap-align:center;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.hint{text-align:center;color:#98989d;font-size:14px;margin:16px 0 0}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
 .features .card{margin:0}
 .features h3{font-size:17px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
 .features h3 span{font-size:22px;line-height:1}
@@ -32,7 +37,11 @@ ul{padding-left:1.2em}li{margin:.3em 0}
 .features .wide{grid-column:1/-1}
 @media (max-width:760px){
   .hero{grid-template-columns:1fr;gap:40px;text-align:center}
-  .hero .phone{max-width:280px;margin:0 auto}
+  .hero .phone{display:none}
   .hero h1{font-size:44px}
   .features{grid-template-columns:1fr}
+  .shots{margin-top:40px}
+  .strip{padding:0 20px;gap:14px}
+  .strip img{width:62vw;max-width:260px}
+  .hero .lead+p{margin-left:auto;margin-right:auto}
 }
